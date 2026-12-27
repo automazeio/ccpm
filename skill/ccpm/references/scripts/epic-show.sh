@@ -62,8 +62,9 @@ for task_file in "$epic_dir"/*.md; do
     echo "  ✅ #$task_num - $task_name"
     ((closed_count++))
   else
-    echo "  ⬜ #$task_num - $task_name"
-    [ "$parallel" = "true" ] && echo -n " (parallel)"
+    suffix=""
+    [ "$parallel" = "true" ] && suffix=" (parallel)"
+    echo "  ⬜ #$task_num - $task_name$suffix"
     ((open_count++))
   fi
 

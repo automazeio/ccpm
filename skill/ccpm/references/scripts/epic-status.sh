@@ -44,6 +44,7 @@ else
   total=0
   open=0
   closed=0
+  in_progress=0
   blocked=0
 
   for task_file in "$epic_dir"/*.md; do
@@ -54,6 +55,8 @@ else
 
     if is_done_status "$task_status"; then
       ((closed++))
+    elif [ "$task_status" = "in-progress" ] || [ "$task_status" = "in_progress" ]; then
+      ((in_progress++))
     elif [ -n "$(unmet_deps "$task_file")" ]; then
       ((blocked++))
     else
@@ -80,6 +83,7 @@ else
   echo "  Total tasks: $total"
   echo "  ✅ Completed: $closed"
   echo "  🔄 Available: $open"
+  echo "  🚧 In progress: $in_progress"
   echo "  ⏸️ Blocked: $blocked"
 
   [ -n "$github" ] && echo ""
